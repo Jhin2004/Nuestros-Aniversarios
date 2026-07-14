@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Feliz Primer Mes ♥</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #e0f7fa 0%, #fce4ec 100%);
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden; color: #4a4a4a;
+        }
+
+        /* Contenedor principal de las "Páginas" */
+        .book-container {
+            width: 90%; max-width: 400px; height: 85vh; max-height: 750px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            position: relative; display: flex; flex-direction: column;
+            overflow: hidden; border: 2px solid #fff;
+        }
+
+        /* Estilo de cada página */
+        .page {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            padding: 30px 20px 80px 20px;
+            display: flex; flex-direction: column; align-items: center;
+            opacity: 0; pointer-events: none; transform: translateX(50px);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow-y: auto; text-align: center;
+        }
+
+        .page.active {
+            opacity: 1; pointer-events: auto; transform: translateX(0);
+        }
+
+        .page.prev-leave {
+            transform: translateX(-50px);
+        }
+
+        /* Elementos Decorativos */
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #d81b60; margin-bottom: 10px; font-weight: 600;}
+        .cursive-title { font-family: 'Caveat', cursive; font-size: 3rem; color: #ff4081; line-height: 1; margin-bottom: 20px;}
+        .heart-icon { font-size: 2.5rem; color: #d32f2f; margin: 15px 0; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        p { font-size: 1rem; line-height: 1.6; color: #555; margin-bottom: 15px; }
+
+        /* Calendario */
+        .calendar-box {
+            background: #e3f2fd; border-radius: 15px; padding: 20px; width: 100%;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05); margin-top: 10px;
+        }
+        .calendar-title { font-family: 'Caveat', cursive; font-size: 2.5rem; color: #1976d2; margin-bottom: 10px;}
+        .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 0.9rem; }
+        .grid-header { font-weight: bold; color: #1565c0; margin-bottom: 5px; }
+        .day { padding: 8px 0; border-radius: 50%; color: #444; }
+        .day.highlight { background: #d32f2f; color: white; font-weight: bold; box-shadow: 0 4px 10px rgba(211, 47, 47, 0.4); position: relative;}
+        .day.highlight::after { content: '♥'; position: absolute; top: -10px; right: -5px; color: #ff4081; font-size: 1rem; }
+
+        /* Polaroid y Razones */
+        .photo-frame {
+            background: white; padding: 10px 10px 25px 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 4px; transform: rotate(-3deg); width: 85%; margin: 20px auto;
+        }
+        .photo-frame img { width: 100%; aspect-ratio: 1/1; object-fit: cover; background: #eee; }
+        .photo-caption { font-family: 'Caveat', cursive; font-size: 1.8rem; color: #d81b60; margin-top: 10px; }
+        
+        .reasons-list { text-align: left; width: 100%; margin-top: 15px; }
+        .reason-item { display: flex; align-items: flex-start; margin-bottom: 15px; background: #fff5f8; padding: 12px; border-radius: 10px; border-left: 4px solid #ff4081; }
+        .reason-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #d81b60; font-weight: bold; margin-right: 15px; }
+        .reason-text { font-size: 0.95rem; line-height: 1.4; }
+
+        /* Botones de Navegación */
+        .controls {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 70px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 20px; background: white; border-top: 1px solid #eee; z-index: 10;
+        }
+        .btn {
+            background: #ff4081; color: white; border: none; padding: 10px 20px;
+            border-radius: 20px; font-weight: bold; font-family: 'Montserrat', sans-serif;
+            cursor: pointer; box-shadow: 0 4px 10px rgba(255, 64, 129, 0.3); transition: 0.2s;
+        }
+        .btn:active { transform: scale(0.95); }
+        .btn:disabled { background: #ccc; box-shadow: none; cursor: not-allowed; }
+        #btn-prev { background: #f5f5f5; color: #666; box-shadow: none; }
+    </style>
+</head>
+<body>
+
+    <div class="book-container">
+        
+        <div class="page active" id="page-0">
+            <div style="margin-top: 40px;">
+                <div class="cursive-title" style="font-size: 4rem;">Feliz Primer Mes</div>
+                <div class="heart-icon">♥</div>
+                <h1 style="margin-top: 20px;">Key & Jhona</h1>
+                <p style="font-weight: 600; color: #888; letter-spacing: 2px;">16.07.2026</p>
+            </div>
+            <p style="margin-top: auto; font-style: italic;">"El primer capítulo de nuestra historia..."</p>
+        </div>
+
+        <div class="page" id="page-1">
+            <h1 style="font-size: 1.8rem; margin-top: 10px;">Un mes lleno de ti</h1>
+            <p>Cada día a tu lado es mi nuevo día favorito.</p>
+            
+            <div class="calendar-box">
+                <div class="calendar-title">Julio 2026</div>
+                <div class="grid grid-header">
+                    <div>D</div><div>L</div><div>M</div><div>M</div><div>J</div><div>V</div><div>S</div>
+                </div>
+                <div class="grid">
+                    <div></div><div></div><div></div>
+                    <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div>
+                    <div class="day">5</div><div class="day">6</div><div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div>
+                    <div class="day">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day highlight">16</div><div class="day">17</div><div class="day">18</div>
+                    <div class="day">19</div><div class="day">20</div><div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div>
+                    <div class="day">26</div><div class="day">27</div><div class="day">28</div><div class="day">29</div><div class="day">30</div><div class="day">31</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page-2">
+            <div class="heart-icon" style="font-size: 2rem;">💌</div>
+            <h1 style="font-size: 1.8rem;">Lo que siento por ti</h1>
+            <div style="text-align: left; padding: 10px; background: rgba(255,255,255,0.6); border-radius: 10px;">
+                <p>Celebro cada instante, cada risa y cada silencio compartido. En solo un mes me has demostrado lo hermoso que puede ser el amor cuando es sincero.</p>
+                <p>Lo nuestro es un camino que no quiero dejar de recorrer. Gracias por ser parte de mi vida y por regalarme momentos que jamás olvidaré.</p>
+                <p style="font-weight: bold; text-align: center; color: #d81b60;">¡Feliz primer mes, mi niña hermosa!</p>
+            </div>
+        </div>
+
+        <div class="page" id="page-3">
+            <h1 style="font-size: 1.6rem; margin-top: 10px;">Tú eres la pieza que...</h1>
+            <p>completa todo en mí 🧩</p>
+            
+            <div class="photo-frame">
+                <img src="Mi_nina.jpeg" alt="Nuestra Foto">
+                <div class="photo-caption">Mi amorcito 🥺</div>
+            </div>
+        </div>
+
+        <div class="page" id="page-4">
+            <div class="cursive-title" style="font-size: 2.5rem;">Razones por las que te amo</div>
+            <div class="reasons-list">
+                <div class="reason-item">
+                    <div class="reason-num">1</div>
+                    <div class="reason-text">Porque contigo todo tiene sentido. Lo cotidiano se vuelve especial y a tu lado me siento en casa.</div>
+                </div>
+                <div class="reason-item">
+                    <div class="reason-num">2</div>
+                    <div class="reason-text">Porque eres mi paz y mi alegría. Me calmas y me haces reír, eres el equilibrio perfecto que necesito.</div>
+                </div>
+                <div class="reason-item">
+                    <div class="reason-num">3</div>
+                    <div class="reason-text">Porque me inspiras a soñar y a ser una mejor versión de mí mismo cada día.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="btn-prev" disabled>BACK</button>
+            <button class="btn" id="btn-next">NEXT</button>
+        </div>
+    </div>
+
+    <script>
+        const pages = document.querySelectorAll('.page');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        let currentPage = 0;
+
+        function updatePages() {
+            pages.forEach((page, index) => {
+                page.classList.remove('active', 'prev-leave');
+                if (index === currentPage) {
+                    page.classList.add('active');
+                } else if (index < currentPage) {
+                    page.classList.add('prev-leave');
+                }
+            });
+
+            // Actualizar estado de botones
+            btnPrev.disabled = currentPage === 0;
+            if (currentPage === pages.length - 1) {
+                btnNext.style.display = 'none';
+            } else {
+                btnNext.style.display = 'block';
+                btnNext.innerText = 'NEXT';
+            }
+        }
+
+        btnNext.addEventListener('click', () => {
+            if (currentPage < pages.length - 1) {
+                currentPage++;
+                updatePages();
+            }
+        });
+
+        btnPrev.addEventListener('click', () => {
+            if (currentPage > 0) {
+                currentPage--;
+                updatePages();
+            }
+        });
+
+        updatePages(); // Iniciar vista
+    </script>
+</body>
+</html>
